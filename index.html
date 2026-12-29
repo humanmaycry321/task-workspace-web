@@ -42,15 +42,15 @@ small,.sub,footer,.key,.entry small,.track .entry small,.top small,.eyebrow,.rec
 #rows .line.head{position:sticky;top:0;z-index:1;background:white;padding-block:5px}.line.head .sortBtn{padding:7px 0;border:0;background:none;font-size:14px;color:#536881;text-align:left;white-space:nowrap;font-weight:600}#rows .sortBtn.ordered,#rows .sortBtn:hover{color:#184fd1}.removeTask{color:#aa3f2d;font-size:14px;border:1px solid #f4d3cc;background:#fff8f6;padding:8px 12px;margin-left:auto}#notice button{padding:3px 10px;color:#1952bb}@media(max-width:700px){#rows .line.head .sortBtn:nth-child(2),#rows .line.head .sortBtn:nth-child(4),#rows .line.head .sortBtn:nth-child(5){display:none}#bin .record .flex{grid-column:1/-1}}
 #home .timeline{grid-column:1/-1}.timeline-scroll{overflow:auto;padding-bottom:5px}.timeline .plot{min-width:700px;gap:6px}.timeline .plot button{font-size:13px;gap:4px;min-width:40px}.timeline .plot button.past .pillar span{background:#8ca4c5}.timeline .plot button.now{background:#e2ebff;border:1px solid #7398ef}.timeline .plot button.picked{outline:2px solid #2458ed;outline-offset:-2px}.timeline .plot button small{font-size:11px;color:#54708e}.timeline .metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.timeline .metrics .metric{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;background:#f0f5fd;border-radius:8px;padding:12px;color:#28496f}.timeline .metrics .metric:nth-child(2){background:#e3edff;color:#2458ed}.timeline .metrics .metric:last-child{background:#e4f6f4;color:#16645e}.attach-panel{border:1px solid #e1eaf6;border-radius:13px;padding:14px;margin:14px 0;background:#fafcff}.attach-panel h3{margin:0;font-size:17px}.attach-panel .paste{margin:9px 0}.attach-grid{display:grid;gap:10px;margin-top:10px}.attach-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:10px;background:#fff;border:1px solid #e1eaf5;border-radius:10px}.attach-row img{width:76px;max-height:88px;object-fit:contain;border-radius:6px;background:#f1f4f9}.attach-file{width:76px;min-height:58px;background:#eaf0fa;border-radius:8px;display:grid;place-items:center;font-weight:650;color:#587091;font-size:12px}.attach-row b{display:block;overflow-wrap:anywhere}.attach-row small{display:block}.attach-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.attach-actions a,.attach-actions button{font-size:13px;padding:5px 8px;border:1px solid #dce5f4;border-radius:7px;text-decoration:none;background:white}.attach-history{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.attach-history a{border:1px solid #dce5f4;border-radius:6px;padding:3px 7px;font-size:12px;word-break:break-all}.attach-panel input[type=file]{width:100%;font-size:14px}.attachment-count{color:#537088;font-size:13px}@media(max-width:700px){.timeline .metrics .metric b{font-size:23px}.timeline .metrics .metric{font-size:12px;padding:9px}.timeline .summary{flex-wrap:wrap}.attach-row{grid-template-columns:54px minmax(0,1fr)}.attach-row img,.attach-file{width:54px}}
 .pending-cp .pending-scroll{max-height:380px;overflow:auto}.cp-control select{margin-bottom:5px}.cp-control input{margin-top:0}
-body.locked{padding:0;background:#eff4fb}body.locked #rail,body.locked #mobile,body.locked main,body.locked #shade{display:none}#ghAuth{position:fixed;inset:0;z-index:100;overflow:auto;background:#eff4fb;padding:24px;display:grid;align-content:center;justify-items:center}#ghAuth[hidden]{display:none}#ghAuth .login-card{width:min(100%,460px);background:white;padding:25px 28px;border:1px solid #dce5f5;border-radius:18px;box-shadow:0 12px 50px #2b497e13}#ghAuth h1{font-size:25px;margin:0 0 12px}#ghAuth label{margin-top:13px}#ghAuth input{width:100%}#ghAuth button{margin-top:8px}#ghAuth small{display:block;line-height:1.6}.login-card .init{border-top:1px solid #dce5f5;margin-top:15px;padding-top:12px}.login-card .init button{display:block;width:100%}#ghStatus{color:#536d8e;overflow-wrap:anywhere;min-height:1.4em}#ghAuth .primary{width:100%}
+body.locked{padding:0;background:#eff4fb}body.locked #rail,body.locked #mobile,body.locked main,body.locked #shade{display:none}#ghAuth{position:fixed;inset:0;z-index:100;overflow:auto;background:#eff4fb;padding:24px;display:grid;align-content:center;justify-items:center}#ghAuth[hidden]{display:none}#ghAuth .login-card{width:min(100%,460px);background:white;padding:25px 28px;border:1px solid #dce5f5;border-radius:18px;box-shadow:0 12px 50px #2b497e13}#ghAuth h1{font-size:25px;margin:0 0 12px}#ghAuth label{margin-top:13px}#ghAuth input{width:100%}#ghAuth button{margin-top:8px}#ghAuth small{display:block;line-height:1.6}.login-card .init{border-top:1px solid #dce5f5;margin-top:15px;padding-top:12px}.login-card .init button{display:block;width:100%}#ghStatus{color:#536d8e;overflow-wrap:anywhere;min-height:1.4em}#ghAuth .primary{width:100%}#ghPasskeyLogin{border-bottom:1px solid #dce5f5;padding-bottom:12px;margin-bottom:14px}#ghPasskeyLogin[hidden],#ghEnableKey[hidden],#ghForgetKey[hidden]{display:none!important}#ghPasskeyLogin button{width:100%}#ghPasskeyLogin small{margin-top:6px}#ghForgetOnLogin{background:none;border:0;text-align:center;color:#64748b;font-size:12px}
 </style>
-<section id="ghAuth"><div class="login-card"><h1>个人任务工作台</h1><p>连接你自己的私有 GitHub 仓库。任务和附件仅通过授权 API 读取。</p><form onsubmit="event.preventDefault();connectGitHub()"><label>私有仓库<input id="ghRepo" placeholder="owner/repository" autocomplete="off" required></label><label>GitHub 访问令牌<input id="ghToken" type="password" autocomplete="off" required></label><button class="primary" id="ghConnect" type="submit">连接工作台</button></form><small>使用仅限所选私有仓库的 fine-grained token（Contents 与 Issues 读写权限）。不在代码、网页存储或日志中保存令牌。单个附件不超过 10 MB；较大文件分片上传，请保持页面开启。</small><p id="ghStatus" role="status"></p><div id="ghInit" class="init" hidden><label>推荐：导入旧工作台的 JSON 备份<input type="file" accept="application/json,.json" onchange="importBackup(this)"></label><button onclick="importRepoBoard()">从当前仓库已有台账导入</button><button onclick="initializeEmpty()">创建空白工作台</button></div></div></section><div id="mobile"><button id="menu" aria-label="打开导航" aria-expanded="false" aria-controls="rail" onclick="railOpen(true)"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><b>工作台</b><button onclick="detail(0)">＋ 新增事项</button></div>
+<section id="ghAuth"><div class="login-card"><h1>个人任务工作台</h1><p>连接你自己的私有 GitHub 仓库。任务和附件仅通过授权 API 读取。</p><div id="ghPasskeyLogin" hidden><button type="button" class="primary" id="ghUnlock" onclick="unlockPasskey()">使用通行密钥解锁</button><small>Touch ID、Face ID 或设备安全验证</small><button type="button" id="ghForgetOnLogin" onclick="forgetPasskey()">清除此设备的加密授权</button></div><form onsubmit="event.preventDefault();connectGitHub()"><label>私有仓库<input id="ghRepo" placeholder="owner/repository" autocomplete="off" required></label><label>GitHub 访问令牌<input id="ghToken" type="password" autocomplete="off" required></label><button class="primary" id="ghConnect" type="submit">连接工作台</button></form><small>使用仅限所选私有仓库的 fine-grained token（Contents 与 Issues 读写权限）。首次连接后可在私人设备启用通行密钥；仅加密后的授权保存在该浏览器，不保存明文令牌。单个附件不超过 10 MB；较大文件分片上传，请保持页面开启。</small><p id="ghStatus" role="status"></p><div id="ghInit" class="init" hidden><label>推荐：导入旧工作台的 JSON 备份<input type="file" accept="application/json,.json" onchange="importBackup(this)"></label><button onclick="importRepoBoard()">从当前仓库已有台账导入</button><button onclick="initializeEmpty()">创建空白工作台</button></div></div></section><div id="mobile"><button id="menu" aria-label="打开导航" aria-expanded="false" aria-controls="rail" onclick="railOpen(true)"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><b>工作台</b><button onclick="detail(0)">＋ 新增事项</button></div>
 <button id="shade" aria-label="收起导航" onclick="railOpen(false)"></button>
 <nav id="rail" aria-label="工作台导航">
 <div class="brand"><i></i><strong>任务</strong><small>工作台</small><button class="dismiss" aria-label="关闭导航" onclick="railOpen(false)">✕</button></div>
 <button class="primary" onclick="railOpen(false);detail(0)"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>新增事项</button>
 <div class="caption">工作区</div><div id="tabs"></div>
-<div class="bottom"><button onclick="railOpen(false);backup()"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>导出备份</button><button onclick="retryClean()">重试文件清理</button><button onclick="checkOrphans()">检查孤立分片</button><button onclick="logOut()">退出连接</button></div></nav>
+<div class="bottom"><button onclick="railOpen(false);backup()"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>导出备份</button><button onclick="retryClean()">重试文件清理</button><button onclick="checkOrphans()">检查孤立分片</button><button id="ghEnableKey" onclick="enrollPasskey()">启用通行密钥</button><button id="ghForgetKey" onclick="forgetPasskey()" hidden>清除本机授权</button><button id="ghLock" onclick="logOut()">退出连接</button></div></nav>
 <main><div id=notice></div><div id=home></div>
 <div id=overview hidden><div class="top"><h1>全局概览</h1></div><div id=stats class=stats></div><section class=panel><div class=tools>
 <input id=q type=search placeholder="搜索任务、编号、进展" oninput="filterRows()"><input id=person type=search placeholder="输入人名" oninput="filterRows()"><label class=flex>节点月份<input id=mon type=month onchange="filterRows()"></label><select id=sort aria-label="排序方式" onchange="order(this.selectedIndex)"><option>按状态</option><option selected>按优先级</option><option>按事项</option><option>按跟进人</option><option>按执行人</option><option>按最近节点</option><option>最近录入</option></select><button onclick="resetAll()">重置</button><small id=cnt class=end></small></div><div class=scroll id=rows></div></section><footer>点击列头排序，再点一次反向。空白和未定日期始终在末尾。点击任一任务更新进展，重复点击状态可取消筛选。</footer></div>
@@ -189,12 +189,98 @@ class GithubStore {
  disconnect(){this.reset()}
 }
 
-const gh=new GithubStore(globalThis.fetch.bind(globalThis),{progress:ghProgress});let ghCleanupPending=0,ghBusy=false,thumbURLs=[];
+/* Opt-in, local-only encrypted GitHub credential vault. No plaintext persistence. */
+class WorkspacePasskeyVault {
+ constructor({storage,credentials,cryptoProvider,origin}={}){
+  this.storage=storage;this.credentials=credentials;this.crypto=cryptoProvider;this.origin=origin
+  this.slot='task-workspace-web.passkey.v2'
+ }
+ available(){return !!(this.credentials?.create&&this.credentials?.get&&this.crypto?.subtle&&this.crypto?.getRandomValues&&this.storage)}
+ random(n){return this.crypto.getRandomValues(new Uint8Array(n))}
+ aad(){return new TextEncoder().encode('task-workspace-web/passkey-v2/'+this.origin)}
+ read(){
+  try{const r=JSON.parse(this.storage?.getItem(this.slot)||'null');if(!r)return null
+   const bytes=(v,len,max=len)=>Array.isArray(v)&&v.length>=len&&v.length<=max&&v.every(n=>Number.isInteger(n)&&n>=0&&n<=255)
+   if(r.v!==2||!bytes(r.id,1,1024)||!bytes(r.salt,32)||!bytes(r.iv,12)||!bytes(r.box,17,32768))return null
+   return r
+  }catch{return null}
+ }
+ async credentialKey(raw){
+  if(!raw||new Uint8Array(raw).length!==32)throw Error('PRF_UNAVAILABLE')
+  return this.crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])
+ }
+ async keyFor(r){
+  const result=await this.credentials.get({publicKey:{challenge:this.random(32),timeout:60000,userVerification:'required',allowCredentials:[{type:'public-key',id:new Uint8Array(r.id)}],extensions:{prf:{eval:{first:new Uint8Array(r.salt)}}}}})
+  if(!result)throw Error('PASSKEY_CANCELLED')
+  if(Array.from(new Uint8Array(result.rawId)).join(',')!==r.id.join(','))throw Error('WRONG_CREDENTIAL')
+  return this.credentialKey(result.getClientExtensionResults().prf?.results?.first)
+ }
+ async enroll({repo,token}){
+  if(!this.available())throw Error('PRF_UNAVAILABLE')
+  if(!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(repo)||typeof token!=='string'||!token.trim()||token.length>4096)throw Error('INVALID_CREDENTIAL')
+  const existing=this.read(),iv=this.random(12)
+  let r,key
+  if(existing){r={v:2,id:existing.id,salt:existing.salt,iv:Array.from(iv)};key=await this.keyFor(r)}
+  else {
+  const salt=this.random(32)
+  const reg=await this.credentials.create({publicKey:{challenge:this.random(32),timeout:60000,rp:{name:'个人任务工作台'},user:{id:this.random(32),name:'Task Workspace',displayName:'个人任务工作台'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',userVerification:'required'},attestation:'none',extensions:{prf:{eval:{first:salt}}}}})
+  if(!reg||!reg.rawId)throw Error('PASSKEY_CANCELLED')
+  const prf=reg.getClientExtensionResults().prf
+  if(!prf?.enabled&&!prf?.results?.first)throw Error('PRF_UNAVAILABLE')
+  r={v:2,id:Array.from(new Uint8Array(reg.rawId)),salt:Array.from(salt),iv:Array.from(iv)}
+  key=prf.results?.first?await this.credentialKey(prf.results.first):await this.keyFor(r)
+  }
+  const plain=new TextEncoder().encode(JSON.stringify({repo,token}))
+  try{r.box=Array.from(new Uint8Array(await this.crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:this.aad()},key,plain)));this.storage.setItem(this.slot,JSON.stringify(r));if(!this.read())throw Error('VAULT_UNAVAILABLE')}
+  finally{plain.fill(0)}
+ }
+ async unlock(){
+  const r=this.read();if(!r||!this.available())throw Error('VAULT_UNAVAILABLE')
+  const key=await this.keyFor(r),plain=new Uint8Array(await this.crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(r.iv),additionalData:this.aad()},key,new Uint8Array(r.box)))
+  try{const data=JSON.parse(new TextDecoder().decode(plain));if(!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(data.repo)||typeof data.token!=='string'||!data.token.trim())throw Error('INVALID_CREDENTIAL');return data}
+  finally{plain.fill(0)}
+ }
+ forget(){if(!this.storage)throw Error('VAULT_UNAVAILABLE');this.storage.removeItem(this.slot)}
+}
+
+const gh=new GithubStore(globalThis.fetch.bind(globalThis),{progress:ghProgress});let ghCleanupPending=0,ghBusy=false,passkeyBusy=false,thumbURLs=[];
+let passkeyStorage=null;try{passkeyStorage=window.localStorage}catch{}
+const passkeyVault=new WorkspacePasskeyVault({storage:passkeyStorage,credentials:window.PublicKeyCredential?navigator.credentials:null,cryptoProvider:window.crypto,origin:location.origin});
 function ghProgress(message){const auth=$('ghAuth');if(!auth.hidden)$('ghStatus').textContent=message;else {$('notice').textContent=message;if($('error')&&$('dlg').open)$('error').textContent=message}}
 function clearThumbs(){for(const u of thumbURLs)URL.revokeObjectURL(u);thumbURLs=[]}
-function showLogin(){document.body.classList.add('locked');$('ghAuth').hidden=false;$('ghConnect').disabled=false;$('ghStatus').textContent='';$('ghInit').hidden=true}
-function unlockBoard(data){document.body.classList.remove('locked');$('ghAuth').hidden=true;D.splice(0,D.length,...data.items);purged=data.purged||[];rev=data.rev||0;ready=true;page(0);$('storeMsg').textContent='私有 GitHub 仓库 · 附件与任务跨设备同步 · 令牌仅保存在当前页面内存中';if(gh.gc.length)$('notice').textContent='存在 '+gh.gc.length+' 个等待重试删除的旧文件，可点击「重试文件清理」。'}
-async function connectGitHub(){if(ghBusy)return;ghBusy=true;$('ghConnect').disabled=true;$('ghStatus').textContent='正在验证私有仓库…';try{let token=$('ghToken').value;$('ghToken').value='';let data=await gh.connect($('ghRepo').value.trim(),token);if(data){unlockBoard(data)}else{$('ghStatus').textContent='正在验证真实上传、读取及永久删除…';await gh.runDiagnostic();$('ghInit').hidden=false;$('ghStatus').textContent='验证通过：上传、读取及永久删除均成功。请选择导入旧备份。'}}catch(e){gh.disconnect();$('ghStatus').textContent=e.message+'。请确认仓库、令牌范围与权限。'}finally{ghBusy=false;$('ghConnect').disabled=false}}
+function passkeyControls(){
+ const saved=!!passkeyVault.read(),available=passkeyVault.available()
+ $('ghPasskeyLogin').hidden=!saved
+ $('ghEnableKey').hidden=!available
+ $('ghEnableKey').textContent=saved?'更新通行密钥授权':'启用通行密钥'
+ $('ghForgetKey').hidden=!saved
+ $('ghLock').textContent=saved?'锁定工作台':'退出连接'
+}
+function showLogin(){document.body.classList.add('locked');$('ghAuth').hidden=false;$('ghConnect').disabled=false;$('ghToken').value='';$('ghStatus').textContent='';$('ghInit').hidden=true;passkeyControls()}
+async function enrollPasskey(){
+ if(!ready||!gh.token||ghBusy||busySave||inFlight||passkeyBusy)return
+ if(!passkeyVault.available())return alert('当前浏览器不支持通行密钥加密，请继续使用令牌连接。')
+ if(!confirm('仅在你的私人设备启用。GitHub 令牌将使用系统通行密钥加密后保存在此浏览器；今后使用 Touch ID、Face ID 或系统验证解锁。清除浏览器数据或令牌到期后需重新连接。是否启用？'))return
+ passkeyBusy=true;$('ghEnableKey').disabled=true
+ try{await passkeyVault.enroll({repo:gh.repo,token:gh.token});passkeyControls();alert('通行密钥已启用。下次打开工作台，点击「使用通行密钥解锁」。')}
+ catch(e){alert(e.name==='NotAllowedError'||e.message==='PASSKEY_CANCELLED'?'验证已取消，仍可使用令牌登录。':'此浏览器或通行密钥提供方未成功完成 PRF 加密。未保存明文令牌；仍可使用令牌连接。')}
+ finally{passkeyBusy=false;$('ghEnableKey').disabled=false}
+}
+async function unlockPasskey(){
+ if(ghBusy||passkeyBusy)return
+ passkeyBusy=true;$('ghUnlock').disabled=true;$('ghConnect').disabled=true;$('ghStatus').textContent='等待系统身份验证…'
+ try{const info=await passkeyVault.unlock();$('ghRepo').value=info.repo;await connectGitHub(info)}
+ catch{$('ghStatus').textContent='通行密钥未能解锁。可重试，或手动使用 GitHub 令牌连接。'}
+ finally{passkeyBusy=false;$('ghUnlock').disabled=false;$('ghConnect').disabled=false}
+}
+function forgetPasskey(){
+ if(ghBusy||busySave||inFlight||passkeyBusy)return
+ if(!confirm('清除此浏览器保存的加密授权？不会撤销 GitHub 令牌，也不会修改台账。'))return
+ if(ready&&$('dlg').open&&$('dlg').dataset.dirty==='yes'&&!confirm('还有未保存的修改，确定锁定并放弃修改？'))return
+ try{passkeyVault.forget();passkeyControls();if(ready)logOut(true);else $('ghStatus').textContent='本浏览器的加密授权已清除。'}catch{alert('无法清除浏览器授权，请检查浏览器存储权限。')}
+}
+function unlockBoard(data){document.body.classList.remove('locked');$('ghAuth').hidden=true;D.splice(0,D.length,...data.items);purged=data.purged||[];rev=data.rev||0;ready=true;page(0);$('storeMsg').textContent='私有 GitHub 仓库 · 附件与任务跨设备同步 · 令牌连接后仅在当前页面内存中使用；可选用通行密钥加密保存';passkeyControls();if(gh.gc.length)$('notice').textContent='存在 '+gh.gc.length+' 个等待重试删除的旧文件，可点击「重试文件清理」。'}
+async function connectGitHub(saved=null){if(ghBusy||(!saved&&passkeyBusy))return;ghBusy=true;$('ghConnect').disabled=true;$('ghStatus').textContent='正在验证私有仓库…';try{let token=saved?.token||$('ghToken').value;$('ghToken').value='';let data=await gh.connect(saved?.repo||$('ghRepo').value.trim(),token);token='';if(data){unlockBoard(data)}else{$('ghStatus').textContent='正在验证真实上传、读取及永久删除…';await gh.runDiagnostic();$('ghInit').hidden=false;$('ghStatus').textContent='验证通过：上传、读取及永久删除均成功。请选择导入旧备份。'}}catch(e){gh.disconnect();$('ghStatus').textContent=e.message+'。请确认仓库、令牌范围与权限。'}finally{ghBusy=false;$('ghConnect').disabled=false}}
 function backupBlob(data){if(typeof data!=='string'||!data.startsWith('data:'))return null;const comma=data.indexOf(',');if(comma<0)throw Error('备份附件格式异常');const header=data.slice(5,comma);if(!header.endsWith(';base64'))throw Error('备份附件编码不受支持');return new Blob([fromBase64(data.slice(comma+1))],{type:header.slice(0,-7)||'application/octet-stream'})}
 async function initializeBoard(data){
  validateBoard(data);const missing=[],files=new Map()
@@ -208,7 +294,7 @@ async function initializeEmpty(){if(ghBusy)return;if(!confirm('确认为这个�
 async function importRepoBoard(){if(ghBusy)return;if(!confirm('将当前连接仓库中已有的 data/board.json 导入为新工作台？该文件可能与其他旧站数据不同。'))return;ghBusy=true;try{let r=await gh.json('/contents/data/board.json');const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));await initializeBoard(data)}catch(e){$('ghStatus').textContent='导入未完成：'+e.message}finally{ghBusy=false}}
 async function retryClean(){if(ghBusy||busySave||inFlight)return;ghBusy=true;try{await gh.retryCleanup();$('notice').textContent=gh.gc.length?'仍有 '+gh.gc.length+' 个分片待删除，请稍后重试。':'待清理分片已全部验证删除。'}catch(e){$('notice').textContent=e.message}finally{ghBusy=false}}
 async function checkOrphans(){if(ghBusy||busySave||inFlight||!confirm('检查并清理超过 48 小时且无任何当前台账引用的专用存储分片？不会修改任务或附件引用。'))return;ghBusy=true;try{const r=await gh.sweepOrphans();$('notice').textContent='已检查孤立分片 '+r.found+' 个；待清理 '+r.pending+' 个。'}catch(e){$('notice').textContent=e.message}finally{ghBusy=false}}
-function logOut(){if(busySave||ghBusy||inFlight){alert('正在同步，请稍后退出');return}clearThumbs();D.splice(0,D.length);purged=[];ready=false;gh.disconnect();$('home').innerHTML='';$('rows').innerHTML='';$('stats').innerHTML='';$('waiting').innerHTML='';$('archive').innerHTML='';$('bin').innerHTML='';$('chart').innerHTML='';$('onDay').innerHTML='';$('dlg').innerHTML='';if($('dlg').open)$('dlg').close();showLogin()}
+function logOut(confirmed=false){if(busySave||ghBusy||inFlight||passkeyBusy){alert('正在同步或验证，请稍后退出');return}if(!confirmed&&$('dlg').open&&$('dlg').dataset.dirty==='yes'&&!confirm('还有未保存的修改，确定锁定并放弃修改？'))return;clearThumbs();gh.disconnect();location.reload()}
 async function openAsset(id,fileName,preview=false){try{const b=await gh.download(id),safe=preview&&imageType(fileName?.type),a=document.createElement('a');let blob=safe?new Blob([b],{type:fileName.type}):b;a.href=URL.createObjectURL(blob);a.download=typeof fileName==='string'?fileName:fileName?.name||'附件';if(safe){a.removeAttribute('download');a.target='_blank';a.rel='noopener'}a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}catch(e){alert('附件暂不可用：'+e.message)}}
 async function ghPaintPics(){let token=session;clearThumbs();refreshAttachmentCount();$('pics').innerHTML=pics.map((p,i)=>'<div class="attach-row"><div id="attachPreview'+i+'" class="attach-file">'+(imageType(p.type)?'图片':'文件')+'</div><div><b>'+esc(p.name||'截图')+'</b><small id="attachStatus'+i+'">'+(p.file?'待保存 · '+readableSize(p.file.size):gh.assets.has('a-'+p.id)?'已同步':'原件暂不可用')+'</small><div class="attach-actions">'+(p.file?'<button type="button" onclick="unlinkPic('+i+')">移除待上传文件</button>':gh.assets.has('a-'+p.id)?'<button type="button" onclick="openAsset(pics['+i+'].id,pics['+i+'].name)">下载原件</button>'+ (imageType(p.type)?'<button type="button" onclick="openAsset(pics['+i+'].id,pics['+i+'],true)">查看原图</button>':''):'')+'</div></div></div>').join('')||'<small>暂无附件。可选择文件或直接粘贴截图。</small>';for(let [i,p] of pics.entries()){if(!imageType(p.type)||(!p.file&&!gh.assets.has('a-'+p.id)))continue;try{let blob=p.file||await gh.download(p.id);if(token!==session||pics[i]!==p||!$('attachPreview'+i))continue;let u=URL.createObjectURL(new Blob([blob],{type:p.type}));thumbURLs.push(u);$('attachPreview'+i).className='';$('attachPreview'+i).innerHTML='<img src="'+u+'" alt="截图预览">'}catch{}}}
 async function githubBackup(){let files={},images={},missing=[];for(let t of D)for(let p of taskAttachments(t)){if(files[p.id])continue;try{let b=await gh.download(p.id);let typed=new Blob([b],{type:p.type||'application/octet-stream'});let data=await new Promise((ok,fail)=>{let reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=fail;reader.readAsDataURL(typed)});files[p.id]={name:p.name,data};if(imageType(p.type))images[p.id]=data}catch{missing.push(p.name)}}if(!missing.length||confirm('有 '+missing.length+' 个附件原件暂不可用，仍然导出其他内容？'))downloadData(images,files)}
