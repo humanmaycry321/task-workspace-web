@@ -44,58 +44,175 @@ small,.sub,footer,.key,.entry small,.track .entry small,.top small,.eyebrow,.rec
 .pending-cp .pending-scroll{max-height:380px;overflow:auto}.cp-control select{margin-bottom:5px}.cp-control input{margin-top:0}
 body.locked{padding:0;background:#eff4fb}body.locked #rail,body.locked #mobile,body.locked main,body.locked #shade{display:none}#ghAuth{position:fixed;inset:0;z-index:100;overflow:auto;background:#eff4fb;padding:24px;display:grid;align-content:center;justify-items:center}#ghAuth[hidden]{display:none}#ghAuth .login-card{width:min(100%,460px);background:white;padding:25px 28px;border:1px solid #dce5f5;border-radius:18px;box-shadow:0 12px 50px #2b497e13}#ghAuth h1{font-size:25px;margin:0 0 12px}#ghAuth label{margin-top:13px}#ghAuth input{width:100%}#ghAuth button{margin-top:8px}#ghAuth small{display:block;line-height:1.6}.login-card .init{border-top:1px solid #dce5f5;margin-top:15px;padding-top:12px}.login-card .init button{display:block;width:100%}#ghStatus{color:#536d8e;overflow-wrap:anywhere;min-height:1.4em}#ghAuth .primary{width:100%}
 </style>
-<section id="ghAuth"><div class="login-card"><h1>个人任务工作台</h1><p>连接你自己的私有 GitHub 仓库。任务和附件仅通过授权 API 读取。</p><form onsubmit="event.preventDefault();connectGitHub()"><label>私有仓库<input id="ghRepo" placeholder="owner/repository" autocomplete="off" required></label><label>GitHub 访问令牌<input id="ghToken" type="password" autocomplete="off" required></label><button class="primary" id="ghConnect" type="submit">连接工作台</button></form><small>使用仅限所选私有仓库的 fine-grained token（Contents 读写权限）。不在代码、网页存储或日志中保存令牌。</small><p id="ghStatus" role="status"></p><div id="ghInit" class="init" hidden><label>推荐：导入旧工作台的 JSON 备份<input type="file" accept="application/json,.json" onchange="importBackup(this)"></label><button onclick="importRepoBoard()">从当前仓库已有台账导入</button><button onclick="initializeEmpty()">创建空白工作台</button></div></div></section><div id="mobile"><button id="menu" aria-label="打开导航" aria-expanded="false" aria-controls="rail" onclick="railOpen(true)"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><b>工作台</b><button onclick="detail(0)">＋ 新增事项</button></div>
+<section id="ghAuth"><div class="login-card"><h1>个人任务工作台</h1><p>连接你自己的私有 GitHub 仓库。任务和附件仅通过授权 API 读取。</p><form onsubmit="event.preventDefault();connectGitHub()"><label>私有仓库<input id="ghRepo" placeholder="owner/repository" autocomplete="off" required></label><label>GitHub 访问令牌<input id="ghToken" type="password" autocomplete="off" required></label><button class="primary" id="ghConnect" type="submit">连接工作台</button></form><small>使用仅限所选私有仓库的 fine-grained token（Contents 与 Issues 读写权限）。不在代码、网页存储或日志中保存令牌。单个附件不超过 10 MB；较大文件分片上传，请保持页面开启。</small><p id="ghStatus" role="status"></p><div id="ghInit" class="init" hidden><label>推荐：导入旧工作台的 JSON 备份<input type="file" accept="application/json,.json" onchange="importBackup(this)"></label><button onclick="importRepoBoard()">从当前仓库已有台账导入</button><button onclick="initializeEmpty()">创建空白工作台</button></div></div></section><div id="mobile"><button id="menu" aria-label="打开导航" aria-expanded="false" aria-controls="rail" onclick="railOpen(true)"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><b>工作台</b><button onclick="detail(0)">＋ 新增事项</button></div>
 <button id="shade" aria-label="收起导航" onclick="railOpen(false)"></button>
 <nav id="rail" aria-label="工作台导航">
 <div class="brand"><i></i><strong>任务</strong><small>工作台</small><button class="dismiss" aria-label="关闭导航" onclick="railOpen(false)">✕</button></div>
 <button class="primary" onclick="railOpen(false);detail(0)"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>新增事项</button>
 <div class="caption">工作区</div><div id="tabs"></div>
-<div class="bottom"><button onclick="railOpen(false);backup()"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>导出备份</button><button onclick="retryClean()">重试文件清理</button><button onclick="logOut()">退出连接</button></div></nav>
+<div class="bottom"><button onclick="railOpen(false);backup()"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>导出备份</button><button onclick="retryClean()">重试文件清理</button><button onclick="checkOrphans()">检查孤立分片</button><button onclick="logOut()">退出连接</button></div></nav>
 <main><div id=notice></div><div id=home></div>
 <div id=overview hidden><div class="top"><h1>全局概览</h1></div><div id=stats class=stats></div><section class=panel><div class=tools>
 <input id=q type=search placeholder="搜索任务、编号、进展" oninput="filterRows()"><input id=person type=search placeholder="输入人名" oninput="filterRows()"><label class=flex>节点月份<input id=mon type=month onchange="filterRows()"></label><select id=sort aria-label="排序方式" onchange="order(this.selectedIndex)"><option>按状态</option><option selected>按优先级</option><option>按事项</option><option>按跟进人</option><option>按执行人</option><option>按最近节点</option><option>最近录入</option></select><button onclick="resetAll()">重置</button><small id=cnt class=end></small></div><div class=scroll id=rows></div></section><footer>点击列头排序，再点一次反向。空白和未定日期始终在末尾。点击任一任务更新进展，重复点击状态可取消筛选。</footer></div>
 <div id=weekly hidden><div class=bar><h1>周计划</h1><span id=titleDate></span><button onclick="jump(cursor-7)">‹ 上周</button><button onclick="jump(0)">今天</button><button onclick="jump(cursor+7)">下周 ›</button><input type=date id=cal onchange="if(this.value)jump(offset(this.value))"></div><section class=panel><div class=scroll id=chart></div><div id=onDay></div><div class=key>● 检查　◆ 阶段节点　▲ 交付或汇报　◇ 预计　·　浅色带连接已知节点，不表示工期</div></section></div>
 <section id="waiting" hidden></section><section id="archive" hidden></section><section id=bin hidden></section><footer id=storeMsg></footer></main><dialog id=dlg></dialog>
 <script>
-/* GitHub-only storage adapter. No credentials are written to browser storage. */
-class GithubStore {
- constructor(fetcher=globalThis.fetch.bind(globalThis)){this.fetcher=fetcher;this.repo='';this.token='';this.release=null;this.assets=new Map();this.pointer=null;this.sha=null;this.gc=[];this.pendingUploads=new Set();this.uncertain=false}
- async request(path,options={}){const url=path.startsWith('https://')?new URL(path):new URL('https://api.github.com/repos/'+this.repo+path);if(!['https://api.github.com','https://uploads.github.com'].includes(url.origin))throw Error('异常 API 地址'); if(!this.token)throw Error('请先连接私有仓库');return this.fetcher(url.href,{...options,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+this.token,'X-GitHub-Api-Version':'2022-11-28',...options.headers}})}
- async json(path,options){const r=await this.request(path,options);if(!r.ok){const err=Error('GitHub 请求失败 ('+r.status+')');err.status=r.status;throw err}return r.json()}
- async connect(repo,token){if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)||!token.trim())throw Error('请输入 owner/repo 和有效授权令牌');this.repo=repo;this.token=token.trim();const info=await this.json('');if(!info.private||info.visibility!=='private')throw Error('只允许连接私有仓库');this.defaultBranch=info.default_branch;let r=await this.request('/releases/tags/workspace-storage-v1');if(r.status===404){this.release=await this.json('/releases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tag_name:'workspace-storage-v1',target_commitish:this.defaultBranch,name:'Workspace storage',body:'Managed private workspace objects',draft:false,prerelease:true})})}else{if(!r.ok)throw Error('无法访问文件存储 ('+r.status+')');this.release=await r.json()}await this.refreshAssets();return this.read()}
- async refreshAssets(){this.assets=new Map();for(let page=1;;page++){const list=await this.json('/releases/'+this.release.id+'/assets?per_page=100&page='+page);for(const a of list)this.assets.set(a.name,a);if(list.length<100)break}}
- async read(){const r=await this.request('/contents/workspace-pointer.json?ref='+encodeURIComponent(this.defaultBranch));if(r.status===404){this.pointer=null;this.sha=null;this.gc=[];return null}if(!r.ok)throw Error('读取台账指针失败 ('+r.status+')');const info=await r.json();const p=JSON.parse(atob(info.content.replace(/\s/g,'')));if(!p||p.schema!==1||!Number.isSafeInteger(p.rev)||!Number.isSafeInteger(p.boardAssetId))throw Error('台账指针格式异常');this.pointer=p;this.sha=info.sha;const blob=await this.downloadId(p.boardAssetId);const data=JSON.parse(await blob.text());validateBoard(data);this.gc=await this.cleanup(p.pendingDeletes||[]);return {...data,rev:p.rev}}
- async upload(name,blob){if(!/^[a-zA-Z0-9._-]+$/.test(name))throw Error('文件编号不合法');const existing=this.assets.get(name);if(existing)return existing;const url='https://uploads.github.com/repos/'+this.repo+'/releases/'+this.release.id+'/assets?name='+encodeURIComponent(name);const r=await this.request(url,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:blob});if(!r.ok)throw Error('文件上传失败 ('+r.status+')');const a=await r.json();this.assets.set(name,a);return a}
- async downloadId(id){if(!Number.isSafeInteger(id))throw Error('附件编号不合法');const r=await this.request('/releases/assets/'+id,{headers:{Accept:'application/octet-stream'}});if(!r.ok)throw Error('文件读取失败 ('+r.status+')');return r.blob()}
- async download(key){const a=this.assets.get('a-'+key);if(!a)throw Error('附件不存在');return this.downloadId(a.id)}
- async uploadAttachment(key,file){if(!validAssetKey(key)||!file.size||file.size>20*1024*1024)throw Error('文件不符合限制');const name='a-'+key,exists=this.assets.get(name);const a=await this.upload(name,file);if(!exists)this.pendingUploads.add(a.id);return a}
- async deleteAsset(id){let r=await this.request('/releases/assets/'+id,{method:'DELETE'});if(![204,404].includes(r.status))throw Error('删除失败 ('+r.status+')');r=await this.request('/releases/assets/'+id);if(r.status!==404)throw Error('未能验证文件删除');for(const [k,v] of this.assets)if(v.id===id)this.assets.delete(k)}
- async cleanup(ids){const failed=[];for(const id of [...new Set(ids)].filter(Number.isSafeInteger))try{await this.deleteAsset(id)}catch{failed.push(id)}return failed}
- async save(data,deleteKeys=[]){if(this.uncertain)throw Error('上次提交结果不确定，请重新连接');validateBoard(data);const candidate=await this.upload('board-'+crypto.randomUUID()+'.json',new Blob([JSON.stringify({version:5,items:data.items,purged:data.purged||[]})],{type:'application/json'}));const remove=deleteKeys.map(k=>this.assets.get('a-'+k)?.id).filter(Number.isSafeInteger),pending=[...new Set([...this.gc,...remove,...(this.pointer?[this.pointer.boardAssetId]:[])])];const pointer={schema:1,rev:(this.pointer?.rev||0)+1,boardAssetId:candidate.id,pendingDeletes:pending};let reply;
-  try{reply=await this.request('/contents/workspace-pointer.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Update workspace pointer',content:btoa(JSON.stringify(pointer)),branch:this.defaultBranch,...(this.sha?{sha:this.sha}:{})})})}catch(e){this.uncertain=true;throw Error('提交结果不确定；重新连接后核实，未删除任何候选对象')}
-  if(!reply.ok){if([409,422].includes(reply.status)){this.gc.push(...await this.cleanup([candidate.id,...this.pendingUploads]));this.pendingUploads.clear();throw Error('其他设备已更新，请重新连接后重试')}this.uncertain=true;throw Error('写入未确认 ('+reply.status+')，重新连接后核实')}
-  const result=await reply.json();this.sha=result.content.sha;this.pointer=pointer;this.pendingUploads.clear();this.gc=await this.cleanup(pending);return {rev:pointer.rev,cleanupPending:this.gc.length}
- }
- disconnect(){this.token='';this.repo='';this.pointer=null;this.sha=null;this.assets.clear();this.pendingUploads.clear();this.gc=[]}
-}
+/* Private GitHub REST storage v2: issue-comment chunks, no business content in Git history. */
+const CHUNK_BYTES=45*1024, GH_MAX_FILE=10*1024*1024, BUCKET_LIMIT=800
+const CHUNK_MARK='workspace-chunk-v2:', MANIFEST_MARK='workspace-object-v2:', BUCKET_MARK='Managed private workspace storage bucket v2. Do not edit its comments.'
 const validAssetKey=id=>typeof id==='string'&&/^[A-Za-z0-9-]{8,128}$/.test(id)
+const validCommentId=id=>Number.isSafeInteger(id)&&id>0
+function toBase64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)}
+function fromBase64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function digest(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')}
 function validateBoard(data){if(!data||!Array.isArray(data.items)||!Array.isArray(data.purged||[]))throw Error('台账格式不正确');const seen=new Set();for(const t of data.items){if(!Array.isArray(t)||!Number.isSafeInteger(t[0])||seen.has(t[0])||typeof t[2]!=='string'||!Array.isArray(t[9])||!t[11]||typeof t[11]!=='object')throw Error('台账内存在格式不正确的任务');seen.add(t[0]);for(const id of t[11].pics||[])if(!validAssetKey(id))throw Error('旧截图编号无效');for(const a of t[11].attachments||[])if(!validAssetKey(a.id)||typeof a.name!=='string')throw Error('附件编号无效');for(const h of t[9])for(const a of h.attachments||[])if(!validAssetKey(a.id)||typeof a.name!=='string')throw Error('历史附件编号无效');for(const id of t[11].links||[])if(!Number.isSafeInteger(id))throw Error('无效关联任务编号')}return data}
+function boardAssetKeys(data){let keys=new Set();for(const t of data.items){for(const id of t[11].pics||[])keys.add('a-'+id);for(const a of t[11].attachments||[])keys.add('a-'+a.id);for(const h of t[9])for(const a of h.attachments||[])keys.add('a-'+a.id)}return keys}
+function validateObject(o){if(!o||!validCommentId(o.id)||!validCommentId(o.issue)||!validAssetKey(o.uid)||typeof o.name!=='string'||!Array.isArray(o.parts)||!o.parts.length||o.parts.length>300||!o.parts.every(validCommentId)||new Set(o.parts).size!==o.parts.length||o.parts.includes(o.id)||!Number.isSafeInteger(o.size)||o.size<1||o.size>GH_MAX_FILE||!/^[a-f0-9]{64}$/.test(o.hash)||!['raw','gzip'].includes(o.codec))throw Error('文件索引格式异常');return o}
+const objectIds=o=>[...validateObject(o).parts,o.id]
+async function encodeBoard(data){const raw=new Blob([JSON.stringify(data)],{type:'application/json'});if(typeof CompressionStream==='function'){const packed=await new Response(raw.stream().pipeThrough(new CompressionStream('gzip'))).blob();if(packed.size<raw.size)return {blob:packed,codec:'gzip'}}return {blob:raw,codec:'raw'}}
+async function decodeBoard(blob,codec){if(codec==='gzip'){if(typeof DecompressionStream!=='function')throw Error('此浏览器不支持台账解压，请升级浏览器');return JSON.parse(await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).text())}return JSON.parse(await blob.text())}
+class GithubStore {
+ constructor(fetcher=globalThis.fetch.bind(globalThis),{writeGap=1150,progress=()=>{}}={}){this.fetcher=fetcher;this.writeGap=writeGap;this.progress=progress;this.lastWrite=0;this.reset()}
+ reset(){this.repo='';this.token='';this.defaultBranch='';this.bucket=null;this.assets=new Map();this.pointer=null;this.boardObject=null;this.sha=null;this.gc=[];this.pendingUploads=new Set();this.uncertain=false}
+ async wait(ms){if(ms>0)await new Promise(resolve=>setTimeout(resolve,ms))}
+ async request(path,options={}){
+  if(!this.token||(path!==''&&!path.startsWith('/')))throw Error('请先连接私有仓库')
+  const url='https://api.github.com/repos/'+this.repo+path,method=options.method||'GET',write=method!=='GET'
+  for(let attempt=0;attempt<2;attempt++){
+   if(write){await this.wait(Math.max(0,this.lastWrite+this.writeGap-Date.now()));this.lastWrite=Date.now()}
+   const r=await this.fetcher(url,{...options,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+this.token,'X-GitHub-Api-Version':'2022-11-28',...options.headers}})
+   const retry=Number(r.headers.get('retry-after')||0)
+   if((r.status===429||(r.status===403&&retry>0))&&retry>0&&retry<=60&&attempt===0){this.progress('GitHub 请求限流，等待 '+retry+' 秒后重试…');await this.wait(retry*1000);continue}
+   return r
+  }
+ }
+ async json(path,options){const r=await this.request(path,options);if(!r.ok){const e=Error('GitHub 请求失败 ('+r.status+')');e.status=r.status;throw e}return r.json()}
+ async write(path,method,body){return this.json(path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
+ async connect(repo,token){
+  this.reset();if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)||!token.trim())throw Error('请输入 owner/repo 和有效授权令牌')
+  this.repo=repo;this.token=token.trim();const info=await this.json('');if(!info.private||info.visibility!=='private')throw Error('只允许连接私有仓库');if(info.has_issues===false)throw Error('私有仓库需启用 Issues')
+  this.defaultBranch=info.default_branch
+  const r=await this.request('/contents/workspace-pointer.json?ref='+encodeURIComponent(this.defaultBranch))
+  if(r.status===404){
+   // Read access verification before initialization, without creating any real records.
+   await this.json('/issues?state=all&per_page=1')
+   return null
+  }
+  if(!r.ok)throw Error('读取台账指针失败 ('+r.status+')');const infoFile=await r.json(),p=JSON.parse(atob(infoFile.content.replace(/\s/g,'')))
+  if(!p||p.schema!==2||!validCommentId(p.boardAssetId)||!validCommentId(p.issue)||!Number.isSafeInteger(p.rev)||!Array.isArray(p.pendingDeletes)||!p.pendingDeletes.every(validCommentId))throw Error('旧版或异常台账指针，请保留原仓库并联系维护人员迁移')
+  this.pointer=p;this.sha=infoFile.sha;this.bucket={number:p.issue,comments:null}
+  this.boardObject=await this.readManifest(p.boardAssetId)
+  const data=await decodeBoard(await this.downloadObject(this.boardObject),this.boardObject.codec);validateBoard(data)
+  const keys=boardAssetKeys(data)
+  for(const [name,o] of Object.entries(data.objectIndex||{})){validateObject(o);if(!keys.has(name)||o.name!==name)throw Error('台账附件索引异常');this.assets.set(name,o)}
+  const liveIds=new Set([...objectIds(this.boardObject),...[...this.assets.values()].flatMap(objectIds)])
+  if(p.pendingDeletes.some(id=>liveIds.has(id)))throw Error('台账清理列表包含仍在使用的数据，已停止清理')
+  this.gc=await this.cleanup(p.pendingDeletes);await this.flushCleanupPointer();return {...data,rev:p.rev}
+ }
+ async bucketFor(count){
+  if(this.bucket){if(this.bucket.comments===null){const b=await this.json('/issues/'+this.bucket.number);if(b.body!==BUCKET_MARK||b.pull_request)throw Error('存储桶不是工作台专用 Issue');this.bucket.comments=b.comments}
+   if(this.bucket.comments+count<=BUCKET_LIMIT)return this.bucket.number
+  }
+  // Existing empty or partially filled managed buckets can be reused on first setup/retry.
+  const list=await this.json('/issues?state=open&per_page=100&sort=created&direction=desc')
+  const found=list.find(b=>b.body===BUCKET_MARK&&!b.pull_request&&b.comments+count<=BUCKET_LIMIT)
+  const b=found||await this.write('/issues','POST',{title:'Workspace storage bucket v2',body:BUCKET_MARK})
+  this.bucket={number:b.number,comments:b.comments||0};return b.number
+ }
+ async postComment(issue,body){const c=await this.write('/issues/'+issue+'/comments','POST',{body});if(!validCommentId(c.id))throw Error('分片上传返回无效编号');if(this.bucket?.number===issue)this.bucket.comments++;return c.id}
+ async readComment(id){if(!validCommentId(id))throw Error('无效数据编号');return this.json('/issues/comments/'+id)}
+ async upload(name,blob,codec='raw'){
+  if(!/^[A-Za-z0-9._-]+$/.test(name)||blob.size<1||blob.size>GH_MAX_FILE)throw Error('单个文件最大 10 MB，请压缩或提供原文件链接')
+  const bytes=new Uint8Array(await blob.arrayBuffer()),hash=await digest(bytes),existing=this.assets.get(name)
+  if(existing){if(existing.hash!==hash)throw Error('同编号附件内容不一致，已停止防止覆盖');return existing}
+  const uid=crypto.randomUUID(),total=Math.ceil(bytes.length/CHUNK_BYTES),issue=await this.bucketFor(total+1),parts=[];let manifestId=null
+  try{
+   for(let i=0;i<total;i++){this.progress('正在上传 '+(i+1)+' / '+total+' 个分片…');const body=CHUNK_MARK+uid+':'+i+'\n'+toBase64(bytes.subarray(i*CHUNK_BYTES,Math.min((i+1)*CHUNK_BYTES,bytes.length)));parts.push(await this.postComment(issue,body))}
+   const meta={name,uid,issue,parts,size:bytes.length,hash,codec};const id=manifestId=await this.postComment(issue,MANIFEST_MARK+JSON.stringify(meta));const obj=validateObject({...meta,id})
+   // Verify original bytes before committing or displaying success.
+   const checked=await this.readManifest(id);await this.downloadObject(checked);this.progress('文件上传及完整性校验完成');return obj
+  }catch(e){this.gc.push(...await this.cleanup([...parts,...(manifestId?[manifestId]:[])]));throw Error('文件未完成上传：'+e.message+'。已尝试清理已确认分片；中断的孤立分片可稍后检查。')}
+ }
+ async readManifest(id){const c=await this.readComment(id);if(typeof c.body!=='string'||!c.body.startsWith(MANIFEST_MARK))throw Error('文件索引缺失');return validateObject({...JSON.parse(c.body.slice(MANIFEST_MARK.length)),id})}
+ async downloadObject(obj){
+  validateObject(obj);let chunks=[],len=0
+  for(let i=0;i<obj.parts.length;i++){const c=await this.readComment(obj.parts[i]),mark=CHUNK_MARK+obj.uid+':'+i+'\n';if(typeof c.body!=='string'||!c.body.startsWith(mark))throw Error('附件分片校验失败');const bytes=fromBase64(c.body.slice(mark.length));if(bytes.length>CHUNK_BYTES||len+bytes.length>obj.size)throw Error('附件分片长度异常');chunks.push(bytes);len+=bytes.length}
+  if(len!==obj.size)throw Error('附件长度校验失败');const blob=new Blob(chunks);if(await digest(new Uint8Array(await blob.arrayBuffer()))!==obj.hash)throw Error('附件 SHA-256 校验失败');return blob
+ }
+ async downloadId(id){return this.downloadObject(await this.readManifest(id))}
+ async download(key){const o=this.assets.get('a-'+key);if(!o)throw Error('附件不存在或原件未迁入');return this.downloadObject(o)}
+ async uploadAttachment(key,file){if(!validAssetKey(key)||!file.size||file.size>GH_MAX_FILE)throw Error('单个附件须非空且不超过 10 MB');const name='a-'+key,exists=this.assets.has(name),a=await this.upload(name,file);if(!exists){this.assets.set(name,a);for(const id of objectIds(a))this.pendingUploads.add(id)}return a}
+ async deleteAsset(id){
+  if(!validCommentId(id))throw Error('无效清理编号');let r=await this.request('/issues/comments/'+id,{method:'DELETE'});if(![204,404,410].includes(r.status))throw Error('删除失败 ('+r.status+')')
+  r=await this.request('/issues/comments/'+id);if(![404,410].includes(r.status))throw Error('未能验证分片删除')
+ }
+ async cleanup(ids){const unique=[...new Set(ids)].filter(validCommentId),failed=[];for(let i=0;i<unique.length;i++){try{this.progress('正在核验清理 '+(i+1)+' / '+unique.length+' 个分片…');await this.deleteAsset(unique[i])}catch{failed.push(unique[i])}}return failed}
+ async flushCleanupPointer(){
+  if(!this.pointer||this.uncertain||JSON.stringify(this.pointer.pendingDeletes)===JSON.stringify(this.gc))return
+  const pointer={...this.pointer,pendingDeletes:[...new Set(this.gc)]}
+  try{const r=await this.request('/contents/workspace-pointer.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Reconcile workspace cleanup',content:btoa(JSON.stringify(pointer)),branch:this.defaultBranch,sha:this.sha})});if(r.ok){const result=await r.json();this.sha=result.content.sha;this.pointer=pointer}else if([409,422].includes(r.status)){this.uncertain=true}}
+  catch{this.uncertain=true}
+ }
+ async retryCleanup(){this.gc=await this.cleanup(this.gc);await this.flushCleanupPointer();return this.gc.length}
+ async sweepOrphans(){
+  if(!this.pointer||this.uncertain||this.pendingUploads.size)throw Error('请先确保台账同步且无未提交附件，再检查孤立分片')
+  const canonical=async()=>this.json('/contents/workspace-pointer.json?ref='+encodeURIComponent(this.defaultBranch))
+  const start=await canonical();if(start.sha!==this.sha)throw Error('其他设备已更新，请重新连接后再检查')
+  const live=new Set([...objectIds(this.boardObject),...[...this.assets.values()].flatMap(objectIds),...this.pointer.pendingDeletes]),cutoff=Date.now()-48*3600000,orphan=[]
+  for(let page=1;;page++){const buckets=await this.json('/issues?state=all&per_page=100&page='+page);for(const b of buckets.filter(b=>b.body===BUCKET_MARK&&!b.pull_request)){
+   for(let p=1;;p++){const list=await this.json('/issues/'+b.number+'/comments?per_page=20&page='+p);for(const c of list){if(!live.has(c.id)&&Date.parse(c.created_at)<cutoff&&(c.body?.startsWith(CHUNK_MARK)||c.body?.startsWith(MANIFEST_MARK)))orphan.push(c.id)}if(list.length<20)break}
+  }if(buckets.length<100)break}
+  if((await canonical()).sha!==start.sha)throw Error('检查期间台账发生变化，未清理任何孤立分片')
+  this.gc.push(...await this.cleanup(orphan));await this.flushCleanupPointer();return {found:orphan.length,pending:this.gc.length}
+ }
+ async save(data,deleteKeys=[]){
+  if(this.uncertain)throw Error('上次提交结果不确定，请重新连接');validateBoard(data)
+  const keep=boardAssetKeys(data),index=Object.fromEntries([...this.assets].filter(([name])=>keep.has(name)))
+  // Include history references; even if caller requests deletion, never remove shared/live data.
+  const unused=[...this.assets].filter(([name])=>!keep.has(name)).flatMap(([,o])=>objectIds(o))
+  const {blob,codec}=await encodeBoard({version:5,items:data.items,purged:data.purged||[],objectIndex:index})
+  const candidate=await this.upload('board-'+crypto.randomUUID(),blob,codec)
+  const liveIds=new Set([...objectIds(candidate),...Object.values(index).flatMap(objectIds)])
+  const pending=[...new Set([...this.gc,...unused,...(this.boardObject?objectIds(this.boardObject):[])])].filter(id=>!liveIds.has(id))
+  const pointer={schema:2,rev:(this.pointer?.rev||0)+1,issue:candidate.issue,boardAssetId:candidate.id,pendingDeletes:pending};let reply
+  try{reply=await this.request('/contents/workspace-pointer.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Update workspace pointer',content:btoa(JSON.stringify(pointer)),branch:this.defaultBranch,...(this.sha?{sha:this.sha}:{})})})}catch{this.uncertain=true;throw Error('提交结果不确定；重新连接后核实，未删除任何候选对象')}
+  if(!reply.ok){if([409,422].includes(reply.status)){this.gc.push(...await this.cleanup([...objectIds(candidate),...this.pendingUploads]));for(const [name,o] of this.assets)if(this.pendingUploads.has(o.id))this.assets.delete(name);this.pendingUploads.clear();this.uncertain=true;throw Error('其他设备已更新，请重新连接后重试')}this.uncertain=true;throw Error('写入未确认 ('+reply.status+')，重新连接后核实')}
+  const result=await reply.json();this.sha=result.content.sha;this.pointer=pointer;this.boardObject=candidate;this.assets=new Map(Object.entries(index));this.pendingUploads.clear();this.gc=await this.cleanup(pending);await this.flushCleanupPointer();this.progress('已完成同步');return {rev:pointer.rev,cleanupPending:this.gc.length}
+ }
+ async runDiagnostic(){
+  if(this.pointer)throw Error('已建立工作台，不需初始化检测')
+  const proof='workspace-storage-check-'+crypto.randomUUID(),obj=await this.upload('diagnostic-'+crypto.randomUUID(),new Blob([proof]))
+  const checked=await this.downloadId(obj.id);if(await checked.text()!==proof)throw Error('测试内容不一致')
+  const failed=await this.cleanup(objectIds(obj));if(failed.length){this.gc.push(...failed);throw Error('测试数据已写入，仍有 '+failed.length+' 个分片待清理，请重试检测')}
+  return true
+ }
+ disconnect(){this.reset()}
+}
 
-const gh=new GithubStore(),originalFetch=globalThis.fetch.bind(globalThis);let ghCleanupPending=0,ghBusy=false,thumbURLs=[];
+const gh=new GithubStore(globalThis.fetch.bind(globalThis),{progress:ghProgress});let ghCleanupPending=0,ghBusy=false,thumbURLs=[];
+function ghProgress(message){const auth=$('ghAuth');if(!auth.hidden)$('ghStatus').textContent=message;else {$('notice').textContent=message;if($('error')&&$('dlg').open)$('error').textContent=message}}
 function clearThumbs(){for(const u of thumbURLs)URL.revokeObjectURL(u);thumbURLs=[]}
 function showLogin(){document.body.classList.add('locked');$('ghAuth').hidden=false;$('ghConnect').disabled=false;$('ghStatus').textContent='';$('ghInit').hidden=true}
 function unlockBoard(data){document.body.classList.remove('locked');$('ghAuth').hidden=true;D.splice(0,D.length,...data.items);purged=data.purged||[];rev=data.rev||0;ready=true;page(0);$('storeMsg').textContent='私有 GitHub 仓库 · 附件与任务跨设备同步 · 令牌仅保存在当前页面内存中';if(gh.gc.length)$('notice').textContent='存在 '+gh.gc.length+' 个等待重试删除的旧文件，可点击「重试文件清理」。'}
-async function connectGitHub(){if(ghBusy)return;ghBusy=true;$('ghConnect').disabled=true;$('ghStatus').textContent='正在验证私有仓库…';try{let token=$('ghToken').value;$('ghToken').value='';let data=await gh.connect($('ghRepo').value.trim(),token);if(data){unlockBoard(data)}else{$('ghInit').hidden=false;$('ghStatus').textContent='尚未建立工作台，请选择导入备份。原仓库数据不会自动覆盖。'}}catch(e){gh.disconnect();$('ghStatus').textContent=e.message+'。请确认仓库、令牌范围与权限。'}finally{ghBusy=false;$('ghConnect').disabled=false}}
-async function initializeBoard(data){validateBoard(data);const missing=[];for(const t of data.items)for(const p of taskAttachments(t)){let d=data.files?.[p.id]?.data||data.images?.[p.id];if(d&&typeof d==='string'&&d.startsWith('data:')){let b=await (await originalFetch(d)).blob();if(b.size>maxAttachment||!b.size)throw Error('备份内的附件超出大小限制');await gh.uploadAttachment(p.id,b)}else if(!gh.assets.has('a-'+p.id))missing.push(p.name)}if(missing.length&&!confirm('备份有 '+missing.length+' 个无法读取原件的附件；是否保留其引用并继续导入？'))throw Error('已取消导入');const result=await gh.save(data);unlockBoard({...data,rev:result.rev})}
-async function importBackup(input){if(ghBusy||!input.files?.[0])return;ghBusy=true;try{if(gh.pointer)throw Error('已有工作台，禁止覆盖');$('ghStatus').textContent='读取备份及验证附件…';const data=JSON.parse(await input.files[0].text());await initializeBoard(data)}catch(e){$('ghStatus').textContent=e.message}finally{input.value='';ghBusy=false}}
-async function initializeEmpty(){if(!confirm('确认为这个私有仓库创建空白工作台？请先确认没有需要导入的旧数据。'))return;try{await initializeBoard({items:[],purged:[]})}catch(e){$('ghStatus').textContent=e.message}}
+async function connectGitHub(){if(ghBusy)return;ghBusy=true;$('ghConnect').disabled=true;$('ghStatus').textContent='正在验证私有仓库…';try{let token=$('ghToken').value;$('ghToken').value='';let data=await gh.connect($('ghRepo').value.trim(),token);if(data){unlockBoard(data)}else{$('ghStatus').textContent='正在验证真实上传、读取及永久删除…';await gh.runDiagnostic();$('ghInit').hidden=false;$('ghStatus').textContent='验证通过：上传、读取及永久删除均成功。请选择导入旧备份。'}}catch(e){gh.disconnect();$('ghStatus').textContent=e.message+'。请确认仓库、令牌范围与权限。'}finally{ghBusy=false;$('ghConnect').disabled=false}}
+function backupBlob(data){if(typeof data!=='string'||!data.startsWith('data:'))return null;const comma=data.indexOf(',');if(comma<0)throw Error('备份附件格式异常');const header=data.slice(5,comma);if(!header.endsWith(';base64'))throw Error('备份附件编码不受支持');return new Blob([fromBase64(data.slice(comma+1))],{type:header.slice(0,-7)||'application/octet-stream'})}
+async function initializeBoard(data){
+ validateBoard(data);const missing=[],files=new Map()
+ for(const t of data.items)for(const p of taskAttachments(t)){if(files.has(p.id)||gh.assets.has('a-'+p.id))continue;const raw=data.files?.[p.id]?.data||data.images?.[p.id],b=backupBlob(raw);if(b){if(b.size>GH_MAX_FILE||!b.size)throw Error('备份内附件超过 10 MB 或为空：'+p.name+'；原备份未改变');files.set(p.id,b)}else missing.push(p.name)}
+ if(missing.length&&!confirm('备份有 '+missing.length+' 个无法读取原件的附件；是否保留其引用并继续导入？'))throw Error('已取消导入')
+ for(const [id,b] of files)await gh.uploadAttachment(id,b)
+ const result=await gh.save(data);unlockBoard({...data,rev:result.rev})
+}
+async function importBackup(input){if(ghBusy||!input.files?.[0])return;ghBusy=true;try{if(gh.pointer)throw Error('已有工作台，禁止覆盖');$('ghStatus').textContent='读取备份及验证附件…';const data=JSON.parse(await input.files[0].text());await initializeBoard(data)}catch(e){if(!gh.uncertain&&!gh.pointer&&gh.pendingUploads.size){const ids=[...gh.pendingUploads];gh.gc.push(...await gh.cleanup(ids));for(const [name,o] of gh.assets)if(gh.pendingUploads.has(o.id))gh.assets.delete(name);gh.pendingUploads.clear()}$('ghStatus').textContent=e.message+(gh.gc.length?'；还有待清理分片 '+gh.gc.length+' 个。':'')}finally{input.value='';ghBusy=false}}
+async function initializeEmpty(){if(ghBusy)return;if(!confirm('确认为这个私有仓库创建空白工作台？请先确认没有需要导入的旧数据。'))return;ghBusy=true;try{await initializeBoard({items:[],purged:[]})}catch(e){$('ghStatus').textContent=e.message}finally{ghBusy=false}}
 async function importRepoBoard(){if(ghBusy)return;if(!confirm('将当前连接仓库中已有的 data/board.json 导入为新工作台？该文件可能与其他旧站数据不同。'))return;ghBusy=true;try{let r=await gh.json('/contents/data/board.json');const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));await initializeBoard(data)}catch(e){$('ghStatus').textContent='导入未完成：'+e.message}finally{ghBusy=false}}
-async function retryClean(){gh.gc=await gh.cleanup(gh.gc);$('notice').textContent=gh.gc.length?'仍有 '+gh.gc.length+' 个文件待删除，请稍后重试。':'待清理文件已全部验证删除。'}
-function logOut(){if(busySave||ghBusy){alert('正在同步，请稍后退出');return}clearThumbs();D.splice(0,D.length);purged=[];ready=false;gh.disconnect();$('home').innerHTML='';$('rows').innerHTML='';$('stats').innerHTML='';$('waiting').innerHTML='';$('archive').innerHTML='';$('bin').innerHTML='';$('chart').innerHTML='';$('onDay').innerHTML='';$('dlg').innerHTML='';if($('dlg').open)$('dlg').close();showLogin()}
+async function retryClean(){if(ghBusy||busySave||inFlight)return;ghBusy=true;try{await gh.retryCleanup();$('notice').textContent=gh.gc.length?'仍有 '+gh.gc.length+' 个分片待删除，请稍后重试。':'待清理分片已全部验证删除。'}catch(e){$('notice').textContent=e.message}finally{ghBusy=false}}
+async function checkOrphans(){if(ghBusy||busySave||inFlight||!confirm('检查并清理超过 48 小时且无任何当前台账引用的专用存储分片？不会修改任务或附件引用。'))return;ghBusy=true;try{const r=await gh.sweepOrphans();$('notice').textContent='已检查孤立分片 '+r.found+' 个；待清理 '+r.pending+' 个。'}catch(e){$('notice').textContent=e.message}finally{ghBusy=false}}
+function logOut(){if(busySave||ghBusy||inFlight){alert('正在同步，请稍后退出');return}clearThumbs();D.splice(0,D.length);purged=[];ready=false;gh.disconnect();$('home').innerHTML='';$('rows').innerHTML='';$('stats').innerHTML='';$('waiting').innerHTML='';$('archive').innerHTML='';$('bin').innerHTML='';$('chart').innerHTML='';$('onDay').innerHTML='';$('dlg').innerHTML='';if($('dlg').open)$('dlg').close();showLogin()}
 async function openAsset(id,fileName,preview=false){try{const b=await gh.download(id),safe=preview&&imageType(fileName?.type),a=document.createElement('a');let blob=safe?new Blob([b],{type:fileName.type}):b;a.href=URL.createObjectURL(blob);a.download=typeof fileName==='string'?fileName:fileName?.name||'附件';if(safe){a.removeAttribute('download');a.target='_blank';a.rel='noopener'}a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}catch(e){alert('附件暂不可用：'+e.message)}}
 async function ghPaintPics(){let token=session;clearThumbs();refreshAttachmentCount();$('pics').innerHTML=pics.map((p,i)=>'<div class="attach-row"><div id="attachPreview'+i+'" class="attach-file">'+(imageType(p.type)?'图片':'文件')+'</div><div><b>'+esc(p.name||'截图')+'</b><small id="attachStatus'+i+'">'+(p.file?'待保存 · '+readableSize(p.file.size):gh.assets.has('a-'+p.id)?'已同步':'原件暂不可用')+'</small><div class="attach-actions">'+(p.file?'<button type="button" onclick="unlinkPic('+i+')">移除待上传文件</button>':gh.assets.has('a-'+p.id)?'<button type="button" onclick="openAsset(pics['+i+'].id,pics['+i+'].name)">下载原件</button>'+ (imageType(p.type)?'<button type="button" onclick="openAsset(pics['+i+'].id,pics['+i+'],true)">查看原图</button>':''):'')+'</div></div></div>').join('')||'<small>暂无附件。可选择文件或直接粘贴截图。</small>';for(let [i,p] of pics.entries()){if(!imageType(p.type)||(!p.file&&!gh.assets.has('a-'+p.id)))continue;try{let blob=p.file||await gh.download(p.id);if(token!==session||pics[i]!==p||!$('attachPreview'+i))continue;let u=URL.createObjectURL(new Blob([blob],{type:p.type}));thumbURLs.push(u);$('attachPreview'+i).className='';$('attachPreview'+i).innerHTML='<img src="'+u+'" alt="截图预览">'}catch{}}}
 async function githubBackup(){let files={},images={},missing=[];for(let t of D)for(let p of taskAttachments(t)){if(files[p.id])continue;try{let b=await gh.download(p.id);let typed=new Blob([b],{type:p.type||'application/octet-stream'});let data=await new Promise((ok,fail)=>{let reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=fail;reader.readAsDataURL(typed)});files[p.id]={name:p.name,data};if(imageType(p.type))images[p.id]=data}catch{missing.push(p.name)}}if(!missing.length||confirm('有 '+missing.length+' 个附件原件暂不可用，仍然导出其他内容？'))downloadData(images,files)}
-async function githubPersist(payload,deleteKeys=[]){if(!ready||busySave){alert('正在同步或未连接');return false}busySave=true;try{let res=await gh.save(JSON.parse(payload),deleteKeys);rev=res.rev;ghCleanupPending=res.cleanupPending;return true}catch(e){alert(e.message);return false}finally{busySave=false}}
+async function githubPersist(payload,deleteKeys=[]){if(!ready||busySave||ghBusy){alert('正在同步或未连接');return false}busySave=true;try{let res=await gh.save(JSON.parse(payload),deleteKeys);rev=res.rev;ghCleanupPending=res.cleanupPending;return true}catch(e){alert(e.message);return false}finally{busySave=false}}
 
 const D=[],$=s=>document.getElementById(s),findTask=n=>D.find(t=>t[0]===n),base=Date.parse(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date())),day=86400000,date=n=>new Date(base+n*day),offset=s=>(Date.parse(s)-base)/day,fmt=n=>(date(n).getUTCMonth()+1)+'/'+date(n).getUTCDate(),dow=n=>(date(n).getUTCDay()+6)%7,week='一二三四五六日'
 const name=n=>esc(findTask(n)?.[2]),ask={},roles=n=>esc([...new Set(findTask(n).slice(5,7).filter(Boolean))].join(' · '))||'责任栏未填'
@@ -127,7 +244,7 @@ function shelfRows(done){
  return '<button class="record" onclick="detail('+t[0]+')">'+badge(t)+'<span><b>#'+t[0]+'　'+name(t[0])+'</b><small>'+roles(t[0])+'　'+esc(done?'':m.reason||'')+'</small><small>关联 · '+(rel.map(i=>'#'+i+' '+name(i)).join(' / ')||'未登记')+(suggested(t[0]).filter(i=>visible(findTask(i))).some(i=>!rel.includes(i))?' · 参考 '+suggested(t[0]).filter(i=>visible(findTask(i))&&!rel.includes(i)).map(i=>'#'+i).join('、'):'')+'</small></span><small>'+esc(when)+'　↗</small></button>'}).join('')||'<div class="blank">没有匹配项</div>'
 }
 let pics=[],inFlight=0,session=0
-const maxAttachment=20*1024*1024, imageType=t=>/^image\/(png|jpeg|webp|gif)$/i.test(t||''), attachmentURL=id=>'/api/attachments/'+encodeURIComponent(id), readableSize=n=>n>=1024*1024?(n/1024/1024).toFixed(1)+' MB':n?Math.max(1,Math.round(n/1024))+' KB':''
+const maxAttachment=GH_MAX_FILE, imageType=t=>/^image\/(png|jpeg|webp|gif)$/i.test(t||''), attachmentURL=id=>'/api/attachments/'+encodeURIComponent(id), readableSize=n=>n>=1024*1024?(n/1024/1024).toFixed(1)+' MB':n?Math.max(1,Math.round(n/1024))+' KB':''
 function imageStore(id,url){
  return new Promise((resolve,reject)=>{
  let req=indexedDB.open('bts-task-images-1',1)
@@ -137,11 +254,11 @@ function imageStore(id,url){
  tx.oncomplete=()=>{db.close();resolve(op.result)};tx.onabort=()=>{db.close();reject(tx.error)}}
  })
 }
-function taskAttachments(t){let m=meta(t),list=(m.attachments||[]).map(a=>({...a}));for(let id of m.pics||[])if(!list.some(a=>a.id===id))list.push({id,name:'旧截图',legacy:true,type:'image/png'});return list}
+function taskAttachments(t){let m=meta(t),list=[...(m.attachments||[]),...(t[9]||[]).flatMap(h=>h.attachments||[])].filter((a,i,all)=>all.findIndex(x=>x.id===a.id)===i).map(a=>({...a}));for(let id of m.pics||[])if(!list.some(a=>a.id===id))list.push({id,name:'旧截图',legacy:true,type:'image/png'});return list}
 function refreshAttachmentCount(){if($('attachCount'))$('attachCount').textContent=pics.length+' 个附件'}
 async function paintPics(){return ghPaintPics()}
 function unlinkPic(i){if(!pics[i]?.file)return;pics.splice(i,1);$('dlg').dataset.dirty='yes';paintPics()}
-function addFiles(files){for(let f of files){if(!f.size||f.size>maxAttachment){$('error').textContent='附件必须为非空文件且单个不超过 20 MB；未添加 '+f.name;continue}pics.push({id:crypto.randomUUID(),name:f.name||'截图',type:f.type||'application/octet-stream',size:f.size,file:f});$('dlg').dataset.dirty='yes'}paintPics()}
+function addFiles(files){for(let f of files){if(!f.size||f.size>maxAttachment){$('error').textContent='附件必须为非空文件且单个不超过 10 MB；未添加 '+f.name;continue}pics.push({id:crypto.randomUUID(),name:f.name||'截图',type:f.type||'application/octet-stream',size:f.size,file:f});$('dlg').dataset.dirty='yes'}paintPics()}
 function selectFiles(el){addFiles(Array.from(el.files||[]));el.value=''}
 function pasteImages(ev){let files=Array.from(ev.clipboardData?.files||[]).filter(f=>imageType(f.type));if(!files.length)return;ev.preventDefault();addFiles(files)}
 async function uploadAttachment(p,file){return gh.uploadAttachment(p.id,file)}
@@ -157,7 +274,7 @@ function statusFields(){
 }
 function additions(t){
  let m=meta(t)
- return '<div id="doneFields" hidden>'+field('doneDate','实际完成日 · 历史日期未知可留空',m.done||'','date')+'</div><div id="holdFields" hidden>'+field('reason','原因或恢复条件',m.reason||'')+field('review','指定复查日 · 可不填',m.review||'','date')+'</div><details '+(m.refs||pics.length||m.links?.length?'open':'')+'><summary>关联任务与资料 · 可直接粘贴截图</summary><label>关联其他任务（选中后双向显示）<select id="addLink" onchange="attachLink(this)"><option value="">选择事项…</option>'+D.filter(visible).filter(a=>a[0]!=t[0]).map(a=>'<option value="'+a[0]+'">#'+a[0]+' '+name(a[0])+'</option>').join('')+'</select></label>'+field('linkIds','已选编号，用逗号分隔',(m.links||[]).join(', '))+'<label>原文件路径或网址 · 每行一条<textarea id="refs" rows="2" oninput="showRefs()" placeholder="原文件路径或链接">'+esc(m.refs)+'</textarea></label><small>Finder 选中文件，按 ⌥⌘C 复制路径。地址会同步到云端，原件移动后需更新。</small><div id="refLinks" class="wrap"></div></details><section class="attach-panel"><div class="flex"><h3>附件与截图</h3><span id="attachCount" class="attachment-count end"></span></div><input type="file" multiple aria-label="上传附件" onchange="selectFiles(this)"><div class="paste" tabindex="0" onclick="this.focus()">也可在此处或进展框粘贴截图 · 单个文件最多 20 MB · 保存后跨设备可查</div><div id="pics" class="attach-grid"></div></section>'
+ return '<div id="doneFields" hidden>'+field('doneDate','实际完成日 · 历史日期未知可留空',m.done||'','date')+'</div><div id="holdFields" hidden>'+field('reason','原因或恢复条件',m.reason||'')+field('review','指定复查日 · 可不填',m.review||'','date')+'</div><details '+(m.refs||pics.length||m.links?.length?'open':'')+'><summary>关联任务与资料 · 可直接粘贴截图</summary><label>关联其他任务（选中后双向显示）<select id="addLink" onchange="attachLink(this)"><option value="">选择事项…</option>'+D.filter(visible).filter(a=>a[0]!=t[0]).map(a=>'<option value="'+a[0]+'">#'+a[0]+' '+name(a[0])+'</option>').join('')+'</select></label>'+field('linkIds','已选编号，用逗号分隔',(m.links||[]).join(', '))+'<label>原文件路径或网址 · 每行一条<textarea id="refs" rows="2" oninput="showRefs()" placeholder="原文件路径或链接">'+esc(m.refs)+'</textarea></label><small>Finder 选中文件，按 ⌥⌘C 复制路径。地址会同步到云端，原件移动后需更新。</small><div id="refLinks" class="wrap"></div></details><section class="attach-panel"><div class="flex"><h3>附件与截图</h3><span id="attachCount" class="attachment-count end"></span></div><input type="file" multiple aria-label="上传附件" onchange="selectFiles(this)"><div class="paste" tabindex="0" onclick="this.focus()">也可在此处或进展框粘贴截图 · 单个文件最多 10 MB · 保存后跨设备可查</div><div id="pics" class="attach-grid"></div></section>'
 }
 function attachLink(el){if(!el.value)return;$('linkIds').value=[$('linkIds').value,el.value].filter(Boolean).join(', ');el.value=''}
 async function fullBackup(){return githubBackup()}
@@ -239,7 +356,7 @@ async function trash(id,mode=0){
 const retained=new Set(items.flatMap(a=>taskAttachments(a).map(p=>p.id))),remove=mode===2?taskAttachments(t).filter(p=>!retained.has(p.id)).map(p=>p.id):[];if(!await persist(payload,remove))return
 
  D.splice(0,D.length,...items);purged=deleted;session++;if($('dlg').open)$('dlg').close();page(view)
- $('notice').innerHTML=mode===2?(ghCleanupPending?'任务已移除，仍有 '+ghCleanupPending+' 个文件待清理；点击重试文件清理。':'已永久删除 #'+id+'，相关文件已验证删除'):mode===1?'已恢复 #'+id+' · '+states[t[4]]:'已移至已删除任务　<button onclick="trash('+id+',1)">撤销</button>'
+ $('notice').innerHTML=mode===2?(ghCleanupPending?'任务已移除，仍有 '+ghCleanupPending+' 个分片待清理；点击重试文件清理。':'已永久删除 #'+id+'，相关文件已验证删除'):mode===1?'已恢复 #'+id+' · '+states[t[4]]:'已移至已删除任务　<button onclick="trash('+id+',1)">撤销</button>'
  if(mode===2)for(let p of meta(t).pics||[])if(!items.some(a=>meta(a).pics?.includes(p)))try{await imageStore(p,null)}catch{alert('任务已移除，截图清理失败。')}
 }
 
